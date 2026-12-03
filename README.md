@@ -4,9 +4,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/logos/lab-lockup-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/logos/lab-lockup-light.svg" />
-    <img src="./assets/logos/lab-lockup-light.svg" alt="另一种解 Lab · Another Solution Lab" width="460" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/logos/lab-lockup-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/logos/lab-lockup-light.png" />
+    <img src="./assets/logos/lab-lockup-light.png" alt="另一种解 Lab · Another Solution Lab" width="460" />
   </picture>
 </p>
 

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024" role="img" aria-label="LAB-01 Ambition 野心提示词 家族图标">
+  <rect width="100" height="100" rx="22" fill="#002FA7"/>
+  <!-- Broken ceiling threshold with clean negative-space gap -->
+  <path d="M16 53 H28.5 M71.5 53 H84" stroke="#67E8F9" stroke-opacity="0.6" stroke-width="5.2" stroke-linecap="round"/>
+  <!-- Ascending A apex breaking through -->
+  <path d="M29 77 L50 25 L71 77" fill="none" stroke="#FAFAF8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner upward vector -->
+  <path d="M42.5 68.5 L50 57 L57.5 68.5" fill="none" stroke="#67E8F9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fixed Lab Birthmark Star -->
+  <circle cx="77" cy="23" r="6.5" fill="#67E8F9"/>
+</svg>

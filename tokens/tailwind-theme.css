@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Another Solution Lab — Tailwind CSS v4 Theme Adapter
+   Usage:
+     @import "tailwindcss";
+     @import "./lab-tokens.css";
+     @import "./tailwind-theme.css";
+   Enables classes like:
+     bg-lab-paper, bg-lab-surface, text-lab-ink, text-lab-klein-text,
+     bg-lab-klein, border-lab-line, font-lab-mono, rounded-lab-sm
+   ========================================================================== */
+
+@theme inline {
+  /* Semantic Colors (auto-adapt with [data-theme="dark"]) */
+  --color-lab-paper: var(--lab-paper);
+  --color-lab-paper-2: var(--lab-paper-2);
+  --color-lab-surface: var(--lab-surface);
+  --color-lab-ink: var(--lab-ink);
+  --color-lab-text: var(--lab-text);
+  --color-lab-muted: var(--lab-muted);
+  --color-lab-subtle: var(--lab-subtle);
+  --color-lab-line: var(--lab-line);
+  --color-lab-line-subtle: var(--lab-line-subtle);
+  --color-lab-line-strong: var(--lab-line-strong);
+
+  /* Brand Anchors */
+  --color-lab-klein: var(--lab-klein);
+  --color-lab-klein-deep: var(--lab-klein-deep);
+  --color-lab-klein-text: var(--lab-klein-text);
+  --color-lab-klein-soft: var(--lab-klein-soft);
+  --color-lab-klein-border: var(--lab-klein-border);
+  --color-lab-cyan: var(--lab-cyan);
+  --color-lab-cyan-ink: var(--lab-cyan-ink);
+
+  /* Functional Telemetry */
+  --color-lab-ok: var(--lab-ok);
+  --color-lab-warn: var(--lab-warn);
+  --color-lab-err: var(--lab-err);
+
+  /* Fonts */
+  --font-lab-sans: var(--lab-font-sans);
+  --font-lab-mono: var(--lab-font-mono);
+
+  /* Swiss Controlled Radii */
+  --radius-lab-xs: 0px;
+  --radius-lab-sm: 4px;
+  --radius-lab-md: 6px;
+  --radius-lab-lg: 8px;
+}

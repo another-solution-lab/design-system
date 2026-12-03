@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="Another Solution Lab Subproject Icon">
+  <!--
+    ANOTHER SOLUTION LAB — SUBPROJECT ICON MASTER TEMPLATE
+    Rules:
+    1. Keep base rect unchanged (#002FA7 solid, rx="22", NO gradients, NO shadows).
+    2. Keep top-right birthmark star locked at cx="77" cy="23" r="6.5" (#67E8F9).
+       Maintain at least 13 units of clear radius around (77, 23).
+    3. Place custom geometric tool metaphor inside [x: 18..74, y: 24..78]:
+       - Primary strokes/shapes: #FAFAF8 (stroke-width: 7.5 to 9)
+       - Optional secondary accent: #67E8F9 (opacity 0.55..1.0) or #FAFAF8 (opacity 0.45)
+       - Max 3 geometric primitives; keep >=4 units negative-space gap for 24px sidebar clarity!
+  -->
+  <rect width="100" height="100" rx="22" fill="#002FA7"/>
+
+  <!-- [REPLACE BELOW] Custom Tool Glyph inside [18..74, 24..78] -->
+  <g id="tool-glyph">
+    <rect x="24" y="32" width="44" height="44" rx="8" fill="none" stroke="#FAFAF8" stroke-width="8"/>
+    <path d="M36 54 L44 62 L58 45" fill="none" stroke="#67E8F9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- [DO NOT MODIFY] Fixed Another Solution Lab Birthmark Star -->
+  <circle cx="77" cy="23" r="6.5" fill="#67E8F9"/>
+</svg>

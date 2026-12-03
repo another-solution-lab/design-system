@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024" role="img" aria-label="LAB-02 ThinkSnap 闪念捕手 家族图标">
+  <rect width="100" height="100" rx="22" fill="#002FA7"/>
+  <!-- Precision focus viewfinder corners (top-right left open for Lab birthmark) -->
+  <path d="M24 38 V26 H36 M24 62 V74 H36 M76 62 V74 H64" fill="none" stroke="#FAFAF8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Central instant spark bolt -->
+  <path d="M53 28 L39 52 H51 L46 72 L62 47 H50 Z" fill="#FAFAF8"/>
+  <!-- Fixed Lab Birthmark Star -->
+  <circle cx="77" cy="23" r="6.5" fill="#67E8F9"/>
+</svg>

@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>另一种解 LAB · 官方品牌调性与 UI 设计系统手册 V1.0</title>
+<style>
+  :root, [data-theme="paper"] {
+    --lab-paper: #FAFAF8;
+    --lab-paper-2: #F0F0EE;
+    --lab-surface: #FFFFFF;
+    --lab-ink: #0A0A0A;
+    --lab-text: #252524;
+    --lab-muted: #525252;
+    --lab-subtle: #737373;
+    --lab-line: #D4D4D2;
+    --lab-line-subtle: #E5E5E3;
+    --lab-line-strong: #A3A3A3;
+    --lab-klein: #002FA7;
+    --lab-klein-deep: #001D6B;
+    --lab-klein-text: #002FA7;
+    --lab-klein-soft: #EBF0FC;
+    --lab-klein-border: #C7D6F7;
+    --lab-cyan: #67E8F9;
+    --lab-cyan-ink: #0369A1;
+    --lab-ok: #0D9488;
+    --lab-warn: #D97706;
+    --lab-err: #DC2626;
+    --lab-grid-line: rgba(212, 212, 210, 0.38);
+    --lab-topbar-bg: rgba(250, 250, 248, 0.92);
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    --lab-paper: #0B0F19;
+    --lab-paper-2: #111827;
+    --lab-surface: #161F33;
+    --lab-ink: #F8FAFC;
+    --lab-text: #E2E8F0;
+    --lab-muted: #94A3B8;
+    --lab-subtle: #64748B;
+    --lab-line: #1E293B;
+    --lab-line-subtle: #172033;
+    --lab-line-strong: #334155;
+    --lab-klein: #002FA7;
+    --lab-klein-deep: #1D4ED8;
+    --lab-klein-text: #7C9BFF;
+    --lab-klein-soft: rgba(0, 47, 167, 0.28);
+    --lab-klein-border: rgba(103, 232, 249, 0.28);
+    --lab-cyan: #67E8F9;
+    --lab-cyan-ink: #67E8F9;
+    --lab-ok: #2DD4BF;
+    --lab-warn: #FBBF24;
+    --lab-err: #F87171;
+    --lab-grid-line: rgba(30, 41, 59, 0.55);
+    --lab-topbar-bg: rgba(11, 15, 25, 0.92);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+    background-color: var(--lab-paper);
+    color: var(--lab-text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .mono {
+    font-family: 'JetBrains Mono', 'SF Mono', ui-monospace, 'Menlo', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .swiss-grid-bg {
+    background-image:
+      linear-gradient(to right, var(--lab-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--lab-grid-line) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  .container { max-width: 1220px; margin: 0 auto; padding: 0 32px; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--lab-topbar-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--lab-line);
+    padding: 10px 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 12px; }
+  .topbar-left svg { width: 28px; height: 28px; flex-shrink: 0; }
+  .topbar-title { font-size: 14px; font-weight: 800; color: var(--lab-ink); letter-spacing: 0.5px; }
+  .topbar-title span { color: var(--lab-klein-text); }
+  .topbar-nav { display: flex; gap: 16px; font-size: 12.5px; flex-wrap: wrap; }
+  .topbar-nav a { color: var(--lab-muted); text-decoration: none; transition: color 0.15s; }
+  .topbar-nav a:hover { color: var(--lab-klein-text); }
+  .topbar-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .theme-btn {
+    cursor: pointer; padding: 5px 12px; font-size: 12px; border-radius: 4px;
+    border: 1px solid var(--lab-line-strong); background: var(--lab-surface); color: var(--lab-ink);
+    font-weight: 600; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+  }
+  .theme-btn:hover { border-color: var(--lab-klein-text); color: var(--lab-klein-text); }
+
+  .hero { padding: 64px 0 56px; border-bottom: 2px solid var(--lab-ink); }
+  .hero-grid { display: grid; grid-template-columns: 1.28fr 0.72fr; gap: 40px; align-items: center; }
+  .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: 2.2px;
+    color: var(--lab-klein-text); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--lab-klein); display: inline-block; }
+  .hero-h1 { font-size: 52px; font-weight: 800; color: var(--lab-ink); line-height: 1.1; letter-spacing: 1px; margin-bottom: 6px; }
+  .hero-h1 span { color: var(--lab-klein-text); }
+  .hero-en-sub { font-size: 14px; letter-spacing: 4px; color: var(--lab-muted); margin-bottom: 28px; }
+  .hero-slogan-zh { font-size: 30px; font-weight: 800; color: var(--lab-ink); letter-spacing: 0.5px; margin-bottom: 6px; }
+  .hero-slogan-en { font-size: 15px; color: var(--lab-klein-text); font-weight: 600; margin-bottom: 24px; }
+  .creed-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .creed-pill {
+    padding: 6px 14px; font-size: 12.5px; font-weight: 600;
+    background: var(--lab-klein-soft); border: 1px solid var(--lab-klein-border);
+    color: var(--lab-klein-text); border-radius: 4px;
+  }
+
+  .blueprint-card { background: var(--lab-surface); border: 1px solid var(--lab-line); padding: 24px; border-radius: 6px; }
+  .bp-head {
+    display: flex; justify-content: space-between; font-size: 11.5px; color: var(--lab-muted);
+    padding-bottom: 12px; border-bottom: 1px solid var(--lab-line-subtle); margin-bottom: 18px;
+  }
+  .bp-stage { display: flex; align-items: center; gap: 22px; }
+  .bp-notes { font-size: 12.5px; flex: 1; }
+  .bp-note-item { padding: 7px 0; border-bottom: 1px dashed var(--lab-line); }
+  .bp-note-item:last-child { border-bottom: none; }
+  .bp-note-item strong { color: var(--lab-ink); display: block; font-size: 13px; }
+
+  section { padding: 56px 0; border-bottom: 1px solid var(--lab-line); }
+  .sec-header {
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px;
+    margin-bottom: 28px; padding-bottom: 14px; border-bottom: 1px solid var(--lab-line);
+  }
+  .sec-num { font-size: 12.5px; font-weight: 700; color: var(--lab-klein-text); letter-spacing: 2px; }
+  .sec-title { font-size: 26px; font-weight: 800; color: var(--lab-ink); margin-top: 4px; }
+  .sec-desc { font-size: 13.5px; color: var(--lab-muted); max-width: 540px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .card { background: var(--lab-surface); border: 1px solid var(--lab-line); border-radius: 6px; padding: 22px; }
+  .card h3 { font-size: 16px; font-weight: 700; color: var(--lab-ink); margin-bottom: 10px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--lab-surface); border: 1px solid var(--lab-line); }
+  th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--lab-line-subtle); }
+  th { background: var(--lab-paper-2); color: var(--lab-ink); font-weight: 700; font-size: 12.5px; }
+
+  .ratio-bar {
+    display: flex; height: 42px; border: 1px solid var(--lab-line-strong); border-radius: 4px;
+    overflow: hidden; margin-bottom: 24px; font-size: 12px; font-weight: 700;
+  }
+  .swatch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .swatch {
+    border: 1px solid var(--lab-line); border-radius: 6px; overflow: hidden;
+    background: var(--lab-surface); cursor: pointer; transition: border-color 0.15s, transform 0.12s;
+  }
+  .swatch:hover { border-color: var(--lab-klein-text); transform: translateY(-2px); }
+  .swatch-chip { height: 84px; position: relative; display: flex; align-items: flex-end; justify-content: flex-end; padding: 8px 10px; }
+  .swatch-copy-hint {
+    font-size: 11px; padding: 2px 6px; border-radius: 3px;
+    background: rgba(10,10,10,0.65); color: #FFF; opacity: 0; transition: opacity 0.15s;
+  }
+  .swatch:hover .swatch-copy-hint { opacity: 1; }
+  .swatch-body { padding: 12px 14px; }
+  .swatch-name { font-size: 14px; font-weight: 700; color: var(--lab-ink); }
+  .swatch-token { font-size: 11.5px; color: var(--lab-klein-text); margin-top: 2px; }
+  .swatch-hex { font-size: 12px; color: var(--lab-muted); margin-top: 4px; }
+  .swatch-usage { font-size: 12px; color: var(--lab-subtle); margin-top: 6px; line-height: 1.45; }
+
+  .btn-primary {
+    background: #002FA7; color: #FFFFFF; border: 1px solid #002FA7;
+    padding: 9px 18px; font-size: 13.5px; font-weight: 600; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: #001D6B; }
+  .btn-secondary {
+    background: transparent; color: var(--lab-ink); border: 1px solid var(--lab-ink);
+    padding: 9px 18px; font-size: 13.5px; font-weight: 600; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--lab-klein-text); color: var(--lab-klein-text); }
+  .code-block {
+    background: #0B0F19; color: #F8FAFC; border: 1px solid #1E293B;
+    border-radius: 4px; padding: 14px 16px; font-size: 12.5px; overflow-x: auto;
+  }
+
+  #toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    background: #002FA7; color: #FFFFFF; padding: 10px 18px; border-radius: 4px;
+    font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+
+  .xhs-mock {
+    aspect-ratio: 3 / 4; max-width: 340px; background: #FAFAF8; color: #0A0A0A;
+    border: 1px solid #D4D4D2; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+    background-image:
+      linear-gradient(to right, rgba(212,212,210,0.4) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(212,212,210,0.4) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .og-mock {
+    aspect-ratio: 16 / 9; width: 100%; background: #FAFAF8; color: #0A0A0A;
+    border: 1px solid #D4D4D2; border-bottom: 6px solid #002FA7; padding: 28px 32px;
+    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    background-image:
+      linear-gradient(to right, rgba(212,212,210,0.4) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(212,212,210,0.4) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  footer {
+    padding: 36px 0 48px; font-size: 12.5px; color: var(--lab-muted);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid, .grid-2, .grid-3, .grid-4, .swatch-grid { grid-template-columns: 1fr; }
+    .hero-h1 { font-size: 38px; }
+  }
+  @media print {
+    .topbar .topbar-actions, .topbar-nav, .size-switcher, .no-print { display: none !important; }
+    .topbar { position: static; }
+    section, .card, .swatch, table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <svg viewBox="0 0 100 100">
+        <rect width="100" height="100" rx="22" fill="#002FA7"/>
+        <g transform="translate(50 50) scale(0.80) translate(-49 -47)">
+          <g transform="rotate(-30 50 50)">
+            <path d="M 8 50 A 42 22 0 0 0 92 50" fill="none" stroke="#FAFAF8" stroke-width="8.5" stroke-linecap="round"/>
+          </g>
+          <circle cx="44" cy="45" r="13.5" fill="#FAFAF8"/>
+          <circle cx="64" cy="21" r="7.5" fill="#67E8F9"/>
+        </g>
+      </svg>
+      <div class="topbar-title">另一种解 <span>LAB</span> <span class="mono" style="font-size:11.5px;color:var(--lab-muted);font-weight:500;">// DESIGN SYSTEM V1.0</span></div>
+    </div>
+    <nav class="topbar-nav">
+      <a href="#identity">01 定位与署名</a>
+      <a href="#colors">02 色板与双模</a>
+      <a href="#icons">03 母标与子图标</a>
+      <a href="#uikit">04 UI组件样板</a>
+      <a href="#templates">05 社媒与分享卡</a>
+    </nav>
+    <div class="topbar-actions">
+      <a class="theme-btn mono" href="./web-tool-starter.html">Web 工具样板 ↗</a>
+      <a class="theme-btn mono" href="./social-cards.html">社媒出图台 ↗</a>
+      <button class="theme-btn mono" onclick="toggleTheme()" id="themeToggle">◐ 极客暗黑</button>
+    </div>
+  </header>
+
+  <div class="hero swiss-grid-bg">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow mono">ANOTHER SOLUTION LAB · OFFICIAL DESIGN SYSTEM</div>
+        <h1 class="hero-h1">另一种解 <span>LAB</span></h1>
+        <div class="hero-en-sub mono">SWISS LAB PAPER × INTERNATIONAL KLEIN BLUE</div>
+        <div class="hero-slogan-zh">世界不只有一种解法。</div>
+        <div class="hero-slogan-en mono">Beyond Default. Turn Sparks into Runnable Solutions.</div>
+        <div class="creed-row">
+          <span class="creed-pill">不做概念玩具</span>
+          <span class="creed-pill">把人还给灵感</span>
+          <a class="btn-primary mono no-print" href="https://github.com/another-solution-lab/design-system" target="_blank" style="padding:6px 14px;font-size:12.5px;">GitHub 仓库 ↗</a>
+        </div>
+      </div>
+
+      <div class="blueprint-card">
+        <div class="bp-head mono">
+          <span>FIG.01 // TILTING ORBIT MARK</span>
+          <span>100 × 100 GRID</span>
+        </div>
+        <div class="bp-stage">
+          <svg width="132" height="132" viewBox="0 0 100 100" style="flex-shrink:0;">
+            <rect width="100" height="100" rx="22" fill="#002FA7"/>
+            <g transform="translate(50 50) scale(0.80) translate(-49 -47)">
+              <g transform="rotate(-30 50 50)">
+                <path d="M 8 50 A 42 22 0 0 0 92 50" fill="none" stroke="#FAFAF8" stroke-width="8.5" stroke-linecap="round"/>
+              </g>
+              <circle cx="44" cy="45" r="13.5" fill="#FAFAF8"/>
+              <circle cx="64" cy="21" r="7.5" fill="#67E8F9"/>
+            </g>
+          </svg>
+          <div class="bp-notes">
+            <div class="bp-note-item">
+              <strong class="mono">#002FA7 国际克莱因蓝底座</strong>
+              <span>反叛紫粉霓虹渐变，立住纯粹智识感</span>
+            </div>
+            <div class="bp-note-item">
+              <strong class="mono">#FAFAF8 -30° 斜轨与质量核</strong>
+              <span>工程化自治公转轨迹与真问题底座</span>
+            </div>
+            <div class="bp-note-item">
+              <strong class="mono">#67E8F9 右上跃升冰青星</strong>
+              <span>人类破局灵感（Spark）与全系家族胎记</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- 01 Identity & Attribution -->
+    <section id="identity">
+      <div class="sec-header">
+        <div>
+          <div class="sec-num mono">01 // IDENTITY, VOICE &amp; ATTRIBUTION</div>
+          <h2 class="sec-title">语言调性与「精选编号 + 创作者」双锚点制</h2>
+        </div>
+        <p class="sec-desc">开放扁平、创作者友好：所有公开项目均明确保留作者个人或共创署名，代码版权归原作者所有。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="sec-num mono" style="margin-bottom:8px;">DUAL-ANCHOR ATTRIBUTION</div>
+          <h3>序列编号 + 显式作者署名样板</h3>
+          <p style="font-size:13px;color:var(--lab-muted);margin-bottom:14px;">正式上墙项目按序授号（<span class="mono">LAB-01</span>, <span class="mono">LAB-02</span>…），随手原型统一标 <span class="mono">LAB-EXP</span> 不占号：</p>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="mono" style="padding:10px 12px;background:var(--lab-paper-2);border-left:3px solid #002FA7;font-size:12px;color:var(--lab-ink);">
+              ANOTHER SOLUTION LAB // <strong>LAB-01</strong> · CRAFTED BY <strong>GARY</strong>
+            </div>
+            <div class="mono" style="padding:10px 12px;background:var(--lab-paper-2);border-left:3px solid #002FA7;font-size:12px;color:var(--lab-ink);">
+              ANOTHER SOLUTION LAB // <strong>LAB-02</strong> · CO-BUILT BY <strong>GARY &amp; ETHAN</strong>
+            </div>
+            <div class="mono" style="padding:10px 12px;background:var(--lab-paper-2);border-left:3px solid #0369A1;font-size:12px;color:var(--lab-ink);">
+              ANOTHER SOLUTION LAB // <strong>LAB-EXP</strong> · BY <strong>HECTOR</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-num mono" style="margin-bottom:8px;">TONE OF VOICE GUARDRAILS</div>
+          <h3>克制极客腔 vs 营销黑话禁区</h3>
+          <div style="font-size:13px;display:flex;flex-direction:column;gap:12px;margin-top:8px;">
+            <div style="padding:10px 12px;border:1px solid var(--lab-line);border-radius:4px;">
+              <strong style="color:var(--lab-ok);" class="mono">✓ DO · 直击痛点 + 可运行实证</strong>
+              <p style="margin-top:4px;color:var(--lab-text);">“输入 <span class="mono">/ambition</span>，将一句话想法升维成带外部盲测护栏与断点续跑的高标准行动任务书。”</p>
+            </div>
+            <div style="padding:10px 12px;border:1px solid var(--lab-line);border-radius:4px;">
+              <strong style="color:var(--lab-err);" class="mono">✕ DON'T · 浮夸概念营销腔</strong>
+              <p style="margin-top:4px;color:var(--lab-muted);text-decoration:line-through;">“王炸史诗级升级！彻底颠覆工作流，100% 零幻觉赋能生产力全面起飞！”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Color System -->
+    <section id="colors">
+      <div class="sec-header">
+        <div>
+          <div class="sec-num mono">02 // COLOR PALETTE &amp; DUAL MODE</div>
+          <h2 class="sec-title">强家族制服色板与明暗双模（点击色卡复制 Hex）</h2>
+        </div>
+        <p class="sec-desc">75% 暖白实验纸 · 15% 碳黑网格 · 8% 国际克莱因蓝 · ≤2% 电光冰青火花信标。</p>
+      </div>
+
+      <div class="ratio-bar mono">
+        <div style="width:75%;background:#FAFAF8;color:#0A0A0A;display:flex;align-items:center;padding-left:16px;">75% 实验暖白 #FAFAF8 / #F0F0EE</div>
+        <div style="width:15%;background:#0A0A0A;color:#FAFAF8;display:flex;align-items:center;justify-content:center;">15% 碳黑墨线</div>
+        <div style="width:8%;background:#002FA7;color:#FFFFFF;display:flex;align-items:center;justify-content:center;">8% 蓝</div>
+        <div style="width:2%;background:#67E8F9;" title="≤2% 电光冰青 #67E8F9"></div>
+      </div>
+
+      <div class="swatch-grid">
+        <div class="swatch" onclick="copyText('#FAFAF8')">
+          <div class="swatch-chip" style="background:#FAFAF8;border-bottom:1px solid #E5E5E3;"><span class="swatch-copy-hint mono">点击复制</span></div>
+          <div class="swatch-body">
+            <div class="swatch-name">实验暖白 · Lab Paper</div>
+            <div class="swatch-token mono">--lab-paper</div>
+            <div class="swatch-hex mono">#FAFAF8 · RGB(250,250,248)</div>
+            <div class="swatch-usage">默认页面主底板与海报背景（暗黑态映射 #0B0F19）</div>
+          </div>
+        </div>
+
+        <div class="swatch" onclick="copyText('#0A0A0A')">
+          <div class="swatch-chip" style="background:#0A0A0A;"><span class="swatch-copy-hint mono">点击复制</span></div>
+          <div class="swatch-body">
+            <div class="swatch-name">碳墨纯黑 · Carbon Ink</div>
+            <div class="swatch-token mono">--lab-ink</div>
+            <div class="swatch-hex mono">#0A0A0A · RGB(10,10,10)</div>
+            <div class="swatch-usage">一级大标题、关键指标数值、次按钮线框（暗黑态 #F8FAFC）</div>
+          </div>
+        </div>
+
+        <div class="swatch" onclick="copyText('#002FA7')">
+          <div class="swatch-chip" style="background:#002FA7;"><span class="swatch-copy-hint mono">点击复制</span></div>
+          <div class="swatch-body">
+            <div class="swatch-name">国际克莱因蓝 · Klein Blue</div>
+            <div class="swatch-token mono">--lab-klein</div>
+            <div class="swatch-hex mono">#002FA7 · RGB(0,47,167)</div>
+            <div class="swatch-usage">全系核心灵魂色：图标方章底座、主按钮、编号与激活边框</div>
+          </div>
+        </div>
+
+        <div class="swatch" onclick="copyText('#67E8F9')">
+          <div class="swatch-chip" style="background:#67E8F9;border-bottom:1px solid #E5E5E3;"><span class="swatch-copy-hint mono">点击复制</span></div>
+          <div class="swatch-body">
+            <div class="swatch-name">电光冰青 · Ice Cyan Spark</div>
+            <div class="swatch-token mono">--lab-cyan</div>
+            <div class="swatch-hex mono">#67E8F9 · RGB(103,232,249)</div>
+            <div class="swatch-usage">严控 ≤2%：蓝底/暗底胎记星与终端光标（浅底映射 #0369A1）</div>
+          </div>
+        </div>
+
+        <div class="swatch" onclick="copyText('#F0F0EE')">
+          <div class="swatch-chip" style="background:#F0F0EE;border-bottom:1px solid #E5E5E3;"><span class="swatch-copy-hint mono">点击复制</span></div>
+          <div class="swatch-body">
+            <div class="swatch-name">标本浅灰 · Specimen Grey</div>
+            <div class="swatch-token mono">--lab-paper-2</div>
+            <div class="swatch-hex mono">#F0F0EE · RGB(240,240,238)</div>
+            <div class="swatch-usage">表头底衬、参数筛选槽与指标卡片底（暗黑态 #111827）</div>
+          </div>
+        </div>
+
+        <div class="swatch" onclick="copyText('#D4D4D2')">
+          <div class="swatch-chip" style="background:#D4D4D2;"><span class="swatch-copy-hint mono">点击复制</span></div>
+          <div class="swatch-body">
+            <div class="swatch-name">秩序细线灰 · Swiss Hairline</div>
+            <div class="swatch-token mono">--lab-line</div>
+            <div class="swatch-hex mono">#D4D4D2 · RGB(212,212,210)</div>
+            <div class="swatch-usage">全局 1px 结构分割线、卡片边框与微网格（暗黑态 #1E293B）</div>
+          </div>
+        </div>
+
+        <div class="swatch" onclick="copyText('#0B0F19')">
+          <div class="swatch-chip" style="background:#0B0F19;"><span class="swatch-copy-hint mono">点击复制</span></div>
+          <div class="swatch-body">
+            <div class="swatch-name">极客暗夜 · Dark Terminal</div>
+            <div class="swatch-token mono">--lab-paper [dark]</div>
+            <div class="swatch-hex mono">#0B0F19 · RGB(11,15,25)</div>
+            <div class="swatch-usage">暗黑终端模式全局背景与命令行代码块固定深底</div>
+          </div>
+        </div>
+
+        <div class="swatch" onclick="copyText('#0369A1')">
+          <div class="swatch-chip" style="background:#0369A1;"><span class="swatch-copy-hint mono">点击复制</span></div>
+          <div class="swatch-body">
+            <div class="swatch-name">光学深青墨 · Optical Cyan</div>
+            <div class="swatch-token mono">--lab-cyan-ink</div>
+            <div class="swatch-hex mono">#0369A1 · WCAG 5.9:1</div>
+            <div class="swatch-usage">浅色实验纸替代冰青色的无障碍高对比文字与刻度辅助色</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Icons -->
+    <section id="icons">
+      <div class="sec-header">
+        <div>
+          <div class="sec-num mono">03 // LOGO &amp; FAMILY ICONOGRAPHY</div>
+          <h2 class="sec-title">母标与子项目「蓝章几何 + 右上冰青星」生成铁律</h2>
+        </div>
+        <div class="size-switcher" style="display:flex;gap:8px;align-items:center;">
+          <span class="mono" style="font-size:12px;color:var(--lab-muted);">实寸检验：</span>
+          <button class="theme-btn mono" onclick="resizeIcons(72)">72px</button>
+          <button class="theme-btn mono" onclick="resizeIcons(36)">36px</button>
+          <button class="theme-btn mono" onclick="resizeIcons(24)">24px 侧边栏</button>
+          <button class="theme-btn mono" onclick="resizeIcons(16)">16px Favicon</button>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:20px;">
+        <div class="card" style="text-align:center;">
+          <div style="height:88px;display:flex;align-items:center;justify-content:center;">
+            <svg class="scalable-icon" width="72" height="72" viewBox="0 0 100 100">
+              <rect width="100" height="100" rx="22" fill="#002FA7"/>
+              <g transform="translate(50 50) scale(0.80) translate(-49 -47)">
+                <g transform="rotate(-30 50 50)">
+                  <path d="M 8 50 A 42 22 0 0 0 92 50" fill="none" stroke="#FAFAF8" stroke-width="8.5" stroke-linecap="round"/>
+                </g>
+                <circle cx="44" cy="45" r="13.5" fill="#FAFAF8"/>
+                <circle cx="64" cy="21" r="7.5" fill="#67E8F9"/>
+              </g>
+            </svg>
+          </div>
+          <div class="mono" style="font-size:11.5px;color:var(--lab-klein-text);font-weight:700;">MOTHER MARK</div>
+          <div style="font-weight:700;color:var(--lab-ink);margin-top:2px;">另一种解 Lab 母标</div>
+          <div style="font-size:12px;color:var(--lab-muted);margin-top:4px;">斜轨双星 · 克莱因蓝正片</div>
+        </div>
+
+        <div class="card" style="text-align:center;">
+          <div style="height:88px;display:flex;align-items:center;justify-content:center;">
+            <svg class="scalable-icon" width="72" height="72" viewBox="0 0 100 100">
+              <rect width="100" height="100" rx="22" fill="#002FA7"/>
+              <path d="M16 53 H28.5 M71.5 53 H84" stroke="#67E8F9" stroke-opacity="0.6" stroke-width="5.2" stroke-linecap="round"/>
+              <path d="M29 77 L50 25 L71 77" fill="none" stroke="#FAFAF8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M42.5 68.5 L50 57 L57.5 68.5" fill="none" stroke="#67E8F9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="77" cy="23" r="6.5" fill="#67E8F9"/>
+            </svg>
+          </div>
+          <div class="mono" style="font-size:11.5px;color:var(--lab-klein-text);font-weight:700;">LAB-01 // SKILL &amp; PLUGIN</div>
+          <div style="font-weight:700;color:var(--lab-ink);margin-top:2px;">Ambition 野心提示词</div>
+          <div style="font-size:12px;color:var(--lab-muted);margin-top:4px;">破顶折角 A + 冰青胎记星</div>
+        </div>
+
+        <div class="card" style="text-align:center;">
+          <div style="height:88px;display:flex;align-items:center;justify-content:center;">
+            <svg class="scalable-icon" width="72" height="72" viewBox="0 0 100 100">
+              <rect width="100" height="100" rx="22" fill="#002FA7"/>
+              <path d="M24 38 V26 H36 M24 62 V74 H36 M76 62 V74 H64" fill="none" stroke="#FAFAF8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M53 28 L39 52 H51 L46 72 L62 47 H50 Z" fill="#FAFAF8"/>
+              <circle cx="77" cy="23" r="6.5" fill="#67E8F9"/>
+            </svg>
+          </div>
+          <div class="mono" style="font-size:11.5px;color:var(--lab-klein-text);font-weight:700;">LAB-02 // DESKTOP TOOL</div>
+          <div style="font-weight:700;color:var(--lab-ink);margin-top:2px;">ThinkSnap 闪念捕手</div>
+          <div style="font-size:12px;color:var(--lab-muted);margin-top:4px;">取景准星框 + 闪电快门</div>
+        </div>
+
+        <div class="card" style="text-align:center;">
+          <div style="height:88px;display:flex;align-items:center;justify-content:center;">
+            <svg class="scalable-icon" width="72" height="72" viewBox="0 0 100 100">
+              <rect width="100" height="100" rx="22" fill="#002FA7"/>
+              <path d="M22 65 H41 L57 37 H68" fill="none" stroke="#FAFAF8" stroke-opacity="0.45" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M22 37 H41 L57 65 H76" fill="none" stroke="#FAFAF8" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="24" cy="37" r="5" fill="#FAFAF8"/>
+              <circle cx="76" cy="65" r="5" fill="#FAFAF8"/>
+              <circle cx="77" cy="23" r="6.5" fill="#67E8F9"/>
+            </svg>
+          </div>
+          <div class="mono" style="font-size:11.5px;color:var(--lab-klein-text);font-weight:700;">LAB-03 // INFRA ROUTER</div>
+          <div style="font-weight:700;color:var(--lab-ink);margin-top:2px;">CC-Switch 模型路由</div>
+          <div style="font-size:12px;color:var(--lab-muted);margin-top:4px;">双轨切换节点 + 胎记星</div>
+        </div>
+      </div>
+
+      <div class="card" style="display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:center;">
+        <svg width="160" height="160" viewBox="0 0 100 100" style="border:1px solid var(--lab-line);border-radius:6px;background:#002FA7;">
+          <rect x="18" y="24" width="56" height="54" fill="none" stroke="#67E8F9" stroke-width="0.8" stroke-dasharray="2.5 2.5"/>
+          <circle cx="77" cy="23" r="13" fill="none" stroke="#67E8F9" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="2 2"/>
+          <circle cx="77" cy="23" r="6.5" fill="#67E8F9"/>
+          <text x="46" y="53" text-anchor="middle" font-family="monospace" font-size="7" fill="#FAFAF8">[18..74, 24..78]</text>
+          <text x="46" y="62" text-anchor="middle" font-family="monospace" font-size="6.5" fill="#67E8F9">主符号安全区</text>
+        </svg>
+        <div>
+          <h3>子项目单品图标 5 条制图铁律（AI 与设计师通用）</h3>
+          <ol style="padding-left:18px;font-size:13.5px;display:grid;gap:6px;margin-top:8px;">
+            <li><strong>纯色方章底座</strong>：<span class="mono">100×100</span> 画布，<span class="mono">rx="22"</span> 圆角，纯填充 <span class="mono">#002FA7</span>，严禁渐变与投影。</li>
+            <li><strong>右上固定胎记星</strong>：锁死 <span class="mono">cx="77" cy="23" r="6.5"</span>（<span class="mono">#67E8F9</span>），周围半径 <span class="mono">13</span> 单位禁区不侵入。</li>
+            <li><strong>中心粗线隐喻</strong>：主图形落在 <span class="mono">[18..74, 24..78]</span>，以 <span class="mono">#FAFAF8</span> 粗线（<span class="mono">7.5~9</span>）表达单一动作，部件 ≤ 3。</li>
+            <li><strong>负空间防粘连</strong>：交叉/断开处留 ≥ <span class="mono">4</span> 单位净空，缩至 <span class="mono">24px</span> 侧边栏清晰锐利。</li>
+            <li><strong>三色封顶</strong>：图标内部仅允许 <span class="mono">#002FA7</span>、<span class="mono">#FAFAF8</span>、<span class="mono">#67E8F9</span> 三色。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 UI Kit -->
+    <section id="uikit">
+      <div class="sec-header">
+        <div>
+          <div class="sec-num mono">04 // SWISS UI COMPONENT KIT</div>
+          <h2 class="sec-title">Web 工具与插件界面标准组件样板</h2>
+        </div>
+        <a class="btn-secondary mono no-print" href="./web-tool-starter.html">打开完整 Web 工具单页样板 ↗</a>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <span class="mono" style="font-size:11.5px;font-weight:700;color:var(--lab-klein-text);">LAB-01 // CRAFTED BY GARY</span>
+              <span class="mono" style="font-size:12px;padding:2px 8px;border:1px solid var(--lab-line);border-radius:4px;color:var(--lab-ink);">★ 1,280</span>
+            </div>
+            <h3 style="font-size:19px;margin-bottom:6px;">Ambition Prompts · 野心提示词</h3>
+            <p style="font-size:13.5px;color:var(--lab-muted);">输入 <span class="mono">/ambition</span>，把一句话模糊需求升维成带外部盲测裁判、防作弊护栏与断点续跑的高标准任务书。</p>
+          </div>
+          <div>
+            <div class="code-block mono" style="margin-bottom:14px;">
+              <span style="color:#67E8F9;">$</span> git clone https://github.com/another-solution-lab/design-system.git
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;">
+              <button class="btn-primary" onclick="copyText('https://github.com/another-solution-lab/design-system')">复制仓库地址</button>
+              <a class="btn-secondary mono" href="./web-tool-starter.html">参考工具 UI ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3 style="margin:0;">标准评测看板与状态色示范</h3>
+            <span class="mono" style="font-size:11.5px;color:var(--lab-ok);font-weight:700;">● ALL GUARDRAILS PASS</span>
+          </div>
+          <table class="mono" style="font-size:12.5px;">
+            <thead>
+              <tr>
+                <th>实验批次</th>
+                <th>小目标召回率</th>
+                <th>P95 延迟</th>
+                <th>裁判状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Baseline (v0)</td>
+                <td>71.4%</td>
+                <td>148 ms</td>
+                <td style="color:var(--lab-muted);">REF</td>
+              </tr>
+              <tr>
+                <td>Exp-02 (Pruned)</td>
+                <td>83.9%</td>
+                <td>212 ms</td>
+                <td style="color:var(--lab-warn);">WARN (&gt;180 ms)</td>
+              </tr>
+              <tr>
+                <td><strong>Exp-04 (Shipped)</strong></td>
+                <td style="color:var(--lab-klein-text);font-weight:700;">92.6%</td>
+                <td>136 ms</td>
+                <td style="color:var(--lab-ok);font-weight:700;">PASS ✓</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Social Cards -->
+    <section id="templates" style="border-bottom:none;">
+      <div class="sec-header">
+        <div>
+          <div class="sec-num mono">05 // LAUNCH CARDS &amp; GITHUB SOCIAL PREVIEW</div>
+          <h2 class="sec-title">小红书 3:4 首发卡 &amp; GitHub / X 16:9 分享卡版式</h2>
+        </div>
+        <a class="btn-secondary mono no-print" href="./social-cards.html">打开在线可编辑出图台 ↗</a>
+      </div>
+
+      <div style="display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start;">
+        <div>
+          <div class="mono" style="font-size:12px;color:var(--lab-muted);margin-bottom:8px;">3:4 小红书首发主图（1200 × 1600）</div>
+          <div class="xhs-mock">
+            <div>
+              <div class="mono" style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;color:#002FA7;padding-bottom:8px;border-bottom:2px solid #0A0A0A;">
+                <span>ANOTHER SOLUTION LAB // LAB-01</span>
+                <span>BY GARY</span>
+              </div>
+              <div style="font-size:26px;font-weight:900;line-height:1.2;margin-top:18px;color:#0A0A0A;">
+                别在提需求那一秒，<br/>先替 AI <span style="color:#002FA7;">设了天花板。</span>
+              </div>
+              <p style="font-size:12.5px;color:#525252;margin-top:10px;">开源发布 <strong>Ambition 野心提示词</strong>：一句模糊想法，自动升维成可无人值守跑通的任务书。</p>
+            </div>
+            <div style="background:#0B0F19;color:#F8FAFC;padding:12px;border-radius:4px;font-size:11px;" class="mono">
+              <div style="color:#67E8F9;margin-bottom:4px;">&gt; /ambition 优化小目标漏检</div>
+              <div style="color:#94A3B8;">✓ 建立盲测集 · 召回率靶心 ≥92%</div>
+              <div style="color:#2DD4BF;">✓ 防作弊护栏：P95 延迟 ≤150 ms</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #D4D4D2;">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="width:14px;height:14px;background:#002FA7;border-radius:3px;display:inline-block;"></span>
+                <span style="font-size:11.5px;font-weight:800;">另一种解 <span style="color:#002FA7;">LAB</span></span>
+              </div>
+              <span class="mono" style="font-size:10px;color:#525252;">世界不只有一种解法。</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="mono" style="font-size:12px;color:var(--lab-muted);margin-bottom:8px;">16:9 GitHub Social Preview / X 横卡（1280 × 640）</div>
+          <div class="og-mock">
+            <div style="flex:1;">
+              <div class="mono" style="font-size:11.5px;font-weight:700;color:#002FA7;letter-spacing:1.5px;margin-bottom:10px;">
+                ANOTHER SOLUTION LAB // LAB-01 · BY GARY
+              </div>
+              <div style="font-size:32px;font-weight:900;line-height:1.15;color:#0A0A0A;margin-bottom:10px;">
+                Ambition · <span style="color:#002FA7;">野心提示词</span>
+              </div>
+              <div style="font-size:14.5px;color:#252524;margin-bottom:18px;">
+                让需求更有野心，释放 AI 最大潜能。自带外部盲测裁判与 <span class="mono">/goal</span> 长跑护栏。
+              </div>
+              <div class="mono" style="font-size:11.5px;color:#525252;">
+                世界不只有一种解法 · Beyond Default. Turn Sparks into Runnable Solutions.
+              </div>
+            </div>
+            <svg width="116" height="116" viewBox="0 0 100 100" style="flex-shrink:0;">
+              <rect width="100" height="100" rx="22" fill="#002FA7"/>
+              <path d="M16 53 H28.5 M71.5 53 H84" stroke="#67E8F9" stroke-opacity="0.6" stroke-width="5.2" stroke-linecap="round"/>
+              <path d="M29 77 L50 25 L71 77" fill="none" stroke="#FAFAF8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M42.5 68.5 L50 57 L57.5 68.5" fill="none" stroke="#67E8F9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="77" cy="23" r="6.5" fill="#67E8F9"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mono">
+      <span>另一种解 LAB · OFFICIAL DESIGN SYSTEM V1.0</span>
+      <span>An open engineering lab backed by 另一种解 (Another Solution) · Code IP belongs to respective creators.</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="mono">已复制</div>
+
+  <script>
+    function toggleTheme() {
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      const next = root.getAttribute('data-theme') === 'dark' ? 'paper' : 'dark';
+      root.setAttribute('data-theme', next);
+      btn.textContent = next === 'dark' ? '☀ 实验暖白' : '◐ 极客暗黑';
+    }
+    function resizeIcons(px) {
+      document.querySelectorAll('.scalable-icon').forEach(el => {
+        el.setAttribute('width', px);
+        el.setAttribute('height', px);
+      });
+    }
+    function copyText(val) {
+      if (navigator.clipboard) navigator.clipboard.writeText(val);
+      const t = document.getElementById('toast');
+      t.textContent = '已复制 ' + val;
+      t.style.opacity = '1';
+      setTimeout(() => { t.style.opacity = '0'; }, 1400);
+    }
+  </script>
+</body>
+</html>

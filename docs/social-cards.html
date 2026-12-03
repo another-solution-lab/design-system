@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>另一种解 Lab · 首发图文卡与 GitHub Social Preview 可编辑出图台</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #E5E5E3; color: #0A0A0A;
+    font-family: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    padding: 36px; display: flex; flex-direction: column; gap: 44px; align-items: center;
+  }
+  .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', monospace; font-variant-numeric: tabular-nums; }
+  .hint {
+    font-size: 13px; color: #525252; background: #FAFAF8; border: 1px solid #D4D4D2;
+    padding: 10px 18px; border-radius: 4px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+  }
+  .hint a { color: #002FA7; font-weight: 700; text-decoration: none; }
+
+  .xhs-canvas {
+    width: 600px; height: 800px; background: #FAFAF8; border: 1px solid #D4D4D2;
+    padding: 44px 48px; display: flex; flex-direction: column; justify-content: space-between;
+    background-image:
+      linear-gradient(to right, rgba(212,212,210,0.42) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(212,212,210,0.42) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .og-canvas {
+    width: 1280px; height: 640px; background: #FAFAF8; border: 1px solid #D4D4D2;
+    border-bottom: 10px solid #002FA7;
+    padding: 64px 76px; display: flex; justify-content: space-between; align-items: center; gap: 56px;
+    background-image:
+      linear-gradient(to right, rgba(212,212,210,0.42) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(212,212,210,0.42) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  [contenteditable="true"]:focus { outline: 2px dashed #002FA7; outline-offset: 4px; }
+</style>
+</head>
+<body>
+  <div class="hint mono">
+    <a href="./index.html">← 返回设计系统手册</a>
+    <span>点击任意文字即可直接编辑（contenteditable），改完可直接截图或用 Chrome Headless 导出高清首发图。</span>
+  </div>
+
+  <!-- 3:4 Launch Cover -->
+  <div id="xhs-card" class="xhs-canvas">
+    <div>
+      <div class="mono" style="display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:#002FA7;padding-bottom:14px;border-bottom:3px solid #0A0A0A;letter-spacing:1.5px;">
+        <span contenteditable="true">ANOTHER SOLUTION LAB // LAB-01</span>
+        <span contenteditable="true">BY GARY</span>
+      </div>
+      <h1 contenteditable="true" style="font-size:48px;font-weight:900;line-height:1.2;margin-top:36px;letter-spacing:0.5px;">
+        别在提需求那一秒，<br/>先替 AI <span style="color:#002FA7;">设了天花板。</span>
+      </h1>
+      <p contenteditable="true" style="font-size:20px;color:#525252;line-height:1.6;margin-top:20px;">
+        开源 <strong>Ambition 野心提示词</strong>：输入一句普通想法，自动升维成带外部盲测裁判与防作弊护栏的行动任务书。
+      </p>
+    </div>
+
+    <div class="mono" style="background:#0B0F19;color:#F8FAFC;padding:24px 26px;border-radius:6px;font-size:16px;line-height:1.8;border:1px solid #1E293B;">
+      <div contenteditable="true" style="color:#67E8F9;font-weight:700;">$ /ambition 优化小目标漏检问题</div>
+      <div contenteditable="true" style="color:#E2E8F0;">→ 自动构建独立盲测基准集（禁止训练集刷分）</div>
+      <div contenteditable="true" style="color:#2DD4BF;">✓ 靶心召回率 ≥ 92.0% ｜ P95 延迟护栏 ≤ 150 ms</div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-top:18px;border-top:1px solid #D4D4D2;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg width="28" height="28" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="22" fill="#002FA7"/>
+          <g transform="translate(50 50) scale(0.80) translate(-49 -47)">
+            <g transform="rotate(-30 50 50)">
+              <path d="M 8 50 A 42 22 0 0 0 92 50" fill="none" stroke="#FAFAF8" stroke-width="8.5" stroke-linecap="round"/>
+            </g>
+            <circle cx="44" cy="45" r="13.5" fill="#FAFAF8"/>
+            <circle cx="64" cy="21" r="7.5" fill="#67E8F9"/>
+          </g>
+        </svg>
+        <span style="font-size:18px;font-weight:800;">另一种解 <span style="color:#002FA7;">LAB</span></span>
+      </div>
+      <span class="mono" contenteditable="true" style="font-size:14px;color:#525252;">世界不只有一种解法。</span>
+    </div>
+  </div>
+
+  <!-- 1280x640 GitHub Social Preview / X Banner -->
+  <div id="og-card" class="og-canvas">
+    <div style="flex:1;">
+      <div class="mono" contenteditable="true" style="font-size:18px;font-weight:700;color:#002FA7;letter-spacing:2px;margin-bottom:18px;">
+        ANOTHER SOLUTION LAB // LAB-01 · CRAFTED BY GARY
+      </div>
+      <div contenteditable="true" style="font-size:64px;font-weight:900;line-height:1.12;color:#0A0A0A;margin-bottom:18px;">
+        Ambition · <span style="color:#002FA7;">野心提示词</span>
+      </div>
+      <p contenteditable="true" style="font-size:24px;color:#252524;line-height:1.55;margin-bottom:36px;max-width:780px;">
+        把一句话模糊想法升维成高标准、带外部盲测裁判与断点续跑护栏的可运行任务书。
+      </p>
+      <div class="mono" style="padding-top:20px;border-top:1px solid #D4D4D2;font-size:16px;color:#525252;">
+        世界不只有一种解法 · Beyond Default. Turn Sparks into Runnable Solutions.
+      </div>
+    </div>
+
+    <svg width="240" height="240" viewBox="0 0 100 100" style="flex-shrink:0;">
+      <rect width="100" height="100" rx="22" fill="#002FA7"/>
+      <path d="M16 53 H28.5 M71.5 53 H84" stroke="#67E8F9" stroke-opacity="0.6" stroke-width="5.2" stroke-linecap="round"/>
+      <path d="M29 77 L50 25 L71 77" fill="none" stroke="#FAFAF8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M42.5 68.5 L50 57 L57.5 68.5" fill="none" stroke="#67E8F9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="77" cy="23" r="6.5" fill="#67E8F9"/>
+    </svg>
+  </div>
+</body>
+</html>
